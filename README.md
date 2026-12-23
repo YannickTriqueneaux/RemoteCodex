@@ -1,98 +1,98 @@
 # RemoteCodex
 
-**Pilote Codex sur ton PC Windows depuis Android.** Retrouve tes projets et tes conversations, envoie un vocal ou une capture, suis les commandes en direct et prends la main sur le bureau quand tu as besoin d’intervenir.
+**Control Codex on your Windows PC from Android.** Pick up a conversation, send a voice note or screenshot, follow commands as they run, and take control of the desktop when you need to step in.
 
-RemoteCodex est un compagnon Android indépendant pour Codex. L’app se connecte à une passerelle installée sur ton PC, qui utilise ton installation de Codex CLI, tes fournisseurs et tes projets. L’interface est disponible en APK ou dans Chrome.
+RemoteCodex is an independent Android companion for Codex. It connects to a gateway on your Windows PC and uses your existing Codex CLI setup, providers, and projects. Use it as an Android APK or open it in Chrome.
 
-## Ce que tu peux faire
+## Features
 
-| Fonction | Depuis Android |
+| Feature | What you can do from Android |
 | --- | --- |
-| **Gérer tes projets** | Parcourir les lecteurs et dossiers du PC, associer un projet à un dossier existant ou créer le dossier et le projet du même nom. |
-| **Reprendre une session** | Retrouver les sessions par projet, consulter leur état et reprendre une conversation. La CLI et Android peuvent suivre la même session lorsqu’elles utilisent le même serveur Codex. |
-| **Suivre le travail de Codex** | Lire les réponses, les plans, les résumés de réflexion et les sorties de commandes. Déplier une commande pour en voir le détail et répondre aux demandes d’approbation prises en charge. |
-| **Envoyer des vocaux** | Enregistrer jusqu’à trois minutes avec un indicateur de niveau, annuler ou envoyer. Le modèle reçoit l’audio s’il l’accepte. Sinon, Whisper transcrit le vocal sur le PC. L’enregistrement reste réécoutable dans le fil. |
-| **Joindre des fichiers** | Envoyer jusqu’à six pièces jointes pour un total de 16 Mo. Les images et les vidéos compatibles s’ouvrent dans une visionneuse avec zoom. |
-| **Gérer la file d’attente** | Envoyer un nouveau message pendant un tour actif, modifier ou supprimer un message en attente, ou l’envoyer immédiatement. Choisir le modèle et l’effort de raisonnement. |
-| **Regarder l’écran du PC** | Diffuser le bureau principal ou une fenêtre visible en 720p, 1080p ou 1440p selon la source. Le direct privilégie H.264 et peut basculer vers MJPEG. |
-| **Contrôler le bureau** | Utiliser l’écran du téléphone comme pavé tactile, cliquer à la position du pointeur et zoomer autour de lui. Taper du texte dans la fenêtre active, envoyer Retour arrière ou Entrée. |
-| **Changer de PC ou de fournisseur** | Jumeler plusieurs PC, choisir un fournisseur Codex par PC et se connecter en Wi‑Fi, via un réseau privé Tailscale ou via un PC relais. |
+| **Manage projects** | Browse your PC's drives and folders. Link a project to an existing folder or create a project and a new folder with the same name. |
+| **Resume sessions** | Find conversations by project, check their status, and pick up where you left off. Android and the CLI can follow the same session when they connect to the same Codex server. |
+| **Follow Codex live** | See responses, plans, reasoning summaries, and command output as they arrive. Expand commands for details and respond to supported approval requests. |
+| **Send voice notes** | Record up to three minutes with a live audio level indicator, then discard or send the recording. Models that support audio can receive it directly. For other models, Whisper transcribes it on the PC. You can replay the recording in the conversation. |
+| **Attach files** | Send up to six attachments totaling 16 MB. Open supported images and videos in a viewer with zoom. |
+| **Queue prompts** | Add prompts while Codex is working, then edit, remove, or send a queued prompt immediately. Choose the model and reasoning effort. |
+| **Stream your PC screen** | View the primary desktop or a visible window at up to 720p, 1080p, or 1440p, depending on the source. Streaming prefers H.264 and can fall back to MJPEG. |
+| **Control the desktop** | Use the phone as a touchpad. Tap to click at the pointer's current position and zoom around the pointer. Type into the active window or send Backspace and Enter. |
+| **Switch PCs or providers** | Pair multiple PCs, select a Codex provider per PC, and connect over Wi-Fi, a private Tailscale network, or a relay PC. |
 
-Le contrôle d’écran exige une session Windows déverrouillée. RemoteCodex suspend les commandes lorsque Windows se verrouille et reprend le direct après le déverrouillage.
+Desktop control requires an unlocked Windows session. RemoteCodex pauses input when Windows locks and resumes streaming after you unlock it.
 
-## Démarrage rapide
+## Quick start
 
-Ces commandes se lancent sous Windows, depuis le dossier qui contient ce README. Utilise le compte Windows qui exécute Codex.
+Run these commands on Windows from the directory containing this README, using the Windows account that runs Codex.
 
-1. **Prépare l’installateur** depuis une fenêtre PowerShell.
+1. **Build the installer** in PowerShell.
 
    ~~~powershell
    powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\build-installer.ps1
    ~~~
 
-2. **Installe la passerelle.** Extrais l’archive `CodexRemote-Windows.zip`, puis exécute `install.cmd` en tant qu’administrateur depuis le dossier extrait. L’installateur réutilise les dépendances déjà présentes, configure HTTPS et prépare le lancement automatique à l’ouverture de session. Si Codex CLI vient d’être installé, termine sa connexion depuis le même compte Windows.
-3. **Récupère l’adresse et le code de jumelage.**
+2. **Install the gateway.** Extract `CodexRemote-Windows.zip` and run `install.cmd` as administrator from the extracted folder. The installer reuses installed dependencies, sets up HTTPS, and configures the gateway to start at Windows sign-in. If Codex CLI was just installed, finish signing into it from the same Windows account.
+3. **Get the address and pairing code.**
 
    ~~~powershell
    & "$env:LOCALAPPDATA\CodexRemote\codex-remote.cmd" Status
    & "$env:LOCALAPPDATA\CodexRemote\codex-remote.cmd" Pair
    ~~~
 
-4. **Connecte Android.** En Wi‑Fi, ouvre dans Chrome l’adresse HTTPS affichée par la passerelle et saisis le code de jumelage. Pour une installation utilisant un certificat local, installe d’abord sur Android le certificat d’autorité public `codex-remote-ca.crt` proposé par le PC. Tu peux ensuite utiliser **Ajouter à l’écran d’accueil** dans Chrome. [Installer un certificat sur Android](https://support.google.com/pixelphone/answer/2844832)
+4. **Connect from Android.** On Wi-Fi, open the gateway's HTTPS address in Chrome and enter the pairing code. If your setup uses a local certificate, first install the public certificate authority file `codex-remote-ca.crt` provided by the PC. You can then use **Add to Home screen** in Chrome. [Install a certificate on Android](https://support.google.com/pixelphone/answer/2844832)
 
-Sous Windows, les prochaines versions de l’installateur conservent le jumelage, les certificats et les données du profil. La passerelle tourne pendant que la session Windows est ouverte, y compris lorsque le PC est verrouillé.
+Installer upgrades preserve pairing, certificates, and profile data. The gateway runs while your Windows session is signed in, including while the PC is locked.
 
-## Compiler l’APK Android
+## Build the Android APK
 
-L’APK est compatible à partir d’Android 8. Il intègre l’adresse HTTPS et le certificat public du PC pour lequel il est compilé. Il utilise une clé de signature locale stable pour que tu puisses installer les prochaines versions par-dessus la précédente.
+The APK supports Android 8 and later. Each build includes the HTTPS address and public certificate of the Windows gateway it targets. A persistent local signing key lets you install new builds over the previous version.
 
-Une fois la passerelle configurée, installe le **JDK 21**, les **Android SDK Build Tools 35** et la **plateforme Android 35**. Le script cherche ces outils dans le cache Android de RemoteCodex. Si tu les as installés ailleurs, indique leurs chemins.
+After setting up the gateway, install **JDK 21**, **Android SDK Build Tools 35**, and **Android SDK Platform 35**. The script looks for these tools in RemoteCodex's Android cache. If you installed them elsewhere, pass their paths.
 
 ~~~powershell
 .\build-android.ps1 -JavaHome 'C:\Tools\jdk-21' -BuildTools 'C:\Android\Sdk\build-tools\35.0.0' -AndroidJar 'C:\Android\Sdk\platforms\android-35\android.jar'
 ~~~
 
-Lance cette commande avec **PowerShell 7**. Le script affiche le lien **APK** après compilation et signature. Ouvre ce lien depuis le téléphone, installe l’APK et accorde l’autorisation du microphone au premier enregistrement.
+Run this command in **PowerShell 7**. After building and signing, the script prints the **APK** link. Open that link on your phone, install the APK, and grant microphone access when you first record a voice note.
 
-## Se connecter hors du Wi‑Fi local
+## Connect away from home Wi-Fi
 
-Connecte le PC et le téléphone au même réseau privé Tailscale. Sur le PC, dans un terminal administrateur, active l’accès à la passerelle.
+Connect the PC and phone to the same private Tailscale network. On the PC, enable access to the gateway from an administrator terminal.
 
 ~~~powershell
 & "$env:LOCALAPPDATA\CodexRemote\tailscale.cmd" Enable
 & "$env:LOCALAPPDATA\CodexRemote\tailscale.cmd" Status
 ~~~
 
-Le port HTTPS par défaut est **8443**. Sur Android, ouvre l’adresse affichée ou saisis-la dans **Ajouter un PC…**. Utilise le même code de jumelage. La commande `Disable` coupe cet accès. Si tu utilises les scripts du dépôt, le même lanceur est disponible sous `.\tailscale.cmd`. [Documentation Tailscale Serve](https://tailscale.com/docs/reference/tailscale-cli/serve)
+The default HTTPS port is **8443**. On Android, open the displayed address or enter it under **Ajouter un PC…** (Add a PC). Use the same pairing code. Run `Disable` to turn off Tailscale access. If you're working from the repository, the same launcher is available as `.\tailscale.cmd`. [Tailscale Serve documentation](https://tailscale.com/docs/reference/tailscale-cli/serve)
 
-Tu peux également utiliser un PC relais sur ton Wi‑Fi. Active d’abord Tailscale sur le PC distant, puis lance l’installateur sur le PC relais avec l’adresse Tailscale de la passerelle distante.
+You can also use a relay PC on your Wi-Fi network. First enable Tailscale on the remote PC. Then run the installer on the relay PC with the remote gateway's Tailscale address.
 
 ~~~powershell
-.\install.cmd -RelayName 'PC distant' -RelayTarget 'https://pc-distant.exemple.ts.net:8443' -RelayPort 4325
+.\install.cmd -RelayName 'Remote PC' -RelayTarget 'https://remote-pc.example.ts.net:8443' -RelayPort 4325
 ~~~
 
-Sélectionne ensuite le relais sur Android et saisis le code de jumelage du PC distant.
+Select the relay on Android and enter the remote PC's pairing code.
 
-## Partager une session avec la CLI
+## Share a session with the CLI
 
-Après installation, lance la CLI connectée au serveur partagé depuis le dossier de ton projet.
+After installation, open a terminal in your project folder and launch the CLI connected to the shared Codex server.
 
 ~~~powershell
 & "$env:LOCALAPPDATA\CodexRemote\codex-remote.cmd" CLI
 ~~~
 
-Utilise `/resume` pour rouvrir une conversation. Si un autre processus Codex écrit déjà dans une session, Android peut en afficher l’historique en lecture seule. Dans le navigateur de projets, un appui long sur une conversation permet de **Libérer la session** avant de la reprendre depuis un autre client.
+Use `/resume` to reopen a conversation. If another Codex process is already writing to a session, Android can show its history in read-only mode. To take over from another client, press and hold the conversation in the project browser and choose **Libérer la session** (Release session).
 
-## Lancer la passerelle depuis les sources
+## Run the gateway from source
 
-Pour un lancement manuel, il te faut **Node.js 22 ou ultérieur** et une version de **Codex CLI** compatible avec les sessions et la file de messages de l’App Server.
+For a manual setup, you need **Node.js 22 or later** and a version of **Codex CLI** that supports App Server sessions and prompt queuing.
 
 ~~~powershell
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\run.ps1 Start -Project 'C:\Projets\MonProjet'
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\run.ps1 Start -Project 'C:\Projects\MyProject'
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\run.ps1 Status
-powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\run.ps1 Restart -Project 'C:\Projets\MonProjet'
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\run.ps1 Restart -Project 'C:\Projects\MyProject'
 ~~~
 
-L’interface locale est accessible sur `http://127.0.0.1:4317`. Pour configurer HTTPS sur ton Wi‑Fi, utilise [`enable-lan.ps1`](enable-lan.ps1). Le mode direct utilise FFmpeg pour H.264. Pour les vocaux, installe FFmpeg et exécute [`setup-voice.ps1`](setup-voice.ps1) sur Windows x64 afin de préparer la transcription locale. Le script d’installation Windows configure ces dépendances lors de l’installation.
+The local interface is available at `http://127.0.0.1:4317`. To set up HTTPS on your Wi-Fi network, use [`enable-lan.ps1`](enable-lan.ps1). Screen streaming uses FFmpeg for H.264. For voice notes, install FFmpeg and run [`setup-voice.ps1`](setup-voice.ps1) on Windows x64 to set up local transcription. The Windows installer configures these dependencies for you.
 
-Le lanceur `Restart` redémarre la passerelle. Le serveur Codex partagé reste disponible sur `ws://127.0.0.1:4318`. [Documentation de l’App Server Codex](https://learn.chatgpt.com/docs/app-server)
+`Restart` restarts the gateway. The shared Codex server remains available at `ws://127.0.0.1:4318`. [Codex App Server documentation](https://learn.chatgpt.com/docs/app-server)
