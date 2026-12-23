@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#111a21">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/app.css">
+  <title>Codex à distance</title>
+</head>
+<body>
+  <main id="app">
+    <section id="login" class="login" hidden>
+      <form id="pair" class="pair">
+        <img src="/icon-192.png" width="54" height="54" alt="">
+        <h1>Codex à distance</h1>
+        <label for="code">Code de jumelage affiché sur le PC</label>
+        <input id="code" type="password" required autocapitalize="none" autocomplete="off" spellcheck="false">
+        <button class="primary">Connecter le PC</button>
+        <a id="pair-pcs" class="pc-picker pair-pcs" href="codexremote://computers" hidden>Changer de PC</a>
+        <div id="login-error" role="alert"></div>
+      </form>
+    </section>
+    <section id="workspace" hidden>
+      <header class="topbar">
+        <button id="back" class="icon-button" aria-label="Retour aux projets" hidden></button>
+        <div class="identity">
+          <h1><span id="title">PC distant</span><a id="pc-picker" class="pc-picker" href="codexremote://computers" aria-haspopup="dialog" hidden><span id="pc-name"></span></a></h1>
+          <div id="host" class="host"></div>
+        </div>
+        <span id="connection" class="connection" aria-live="polite"></span>
+        <button id="new" class="icon-button new" aria-label="Ajouter un projet ou démarrer une session"></button>
+      </header>
+      <div id="sessions" class="scroll">
+        <p id="project-message" class="muted" role="status" hidden></p>
+        <p id="project-notice" class="muted" role="status" hidden></p>
+        <p id="project-error" class="error" role="alert" hidden></p>
+        <button id="project-retry" class="secondary" hidden>Réessayer</button>
+        <div id="project-list"></div>
+      </div>
+      <div id="chat" class="scroll" hidden>
+        <div id="transcript"></div>
+        <div id="activity" role="status" hidden></div>
+        <div id="issue" role="status" hidden></div>
+        <div id="requests"></div>
+      </div>
+      <button id="jump" class="secondary jump" hidden>↓ Retour au direct</button>
+      <div id="footer" hidden>
+        <div id="readonly" class="readonly" hidden>
+          <span>Session ouverte sur le PC · Lecture seule</span>
+          <div class="readonly-actions">
+            <button id="reopen" class="secondary" type="button">Reprendre</button>
+            <button id="close-codex" class="secondary danger" type="button" hidden>Fermer Codex sur le PC…</button>
+          </div>
+        </div>
+        <div id="queued"></div>
+        <div id="attachments" hidden aria-label="Pièces jointes"></div>
+        <div id="error" class="error" role="alert" hidden></div>
+        <form id="composer" class="composer">
+          <input id="attachment-picker" type="file" accept=".png,.jpg,.jpeg,.webp,.gif,.mp4,.m4v,.webm,.pdf,.txt,.md,.csv,.json" multiple hidden>
+          <button id="attach" class="icon-button attach" type="button" aria-label="Ajouter une pièce jointe"></button>
+          <textarea id="prompt" aria-label="Ton message pour Codex" placeholder="Écrire à Codex…" rows="1" maxlength="50000" enterkeyhint="enter"></textarea>
+          <button id="stop" class="icon-button stop" type="button" aria-label="Interrompre Codex" hidden></button>
+          <button id="send" class="icon-button send" aria-label="Envoyer le message" disabled></button>
+          <button id="voice-start" class="icon-button send" type="button" aria-label="Parler à Codex" hidden></button>
+          <div id="voice-controls" class="voice-controls" hidden>
+            <button id="voice-cancel" class="icon-button voice-cancel" type="button" aria-label="Supprimer le vocal"></button>
+            <div class="voice-center">
+              <div id="voice-meter" class="voice-meter" aria-hidden="true"></div>
+              <span id="voice-status" class="voice-status" role="status"></span>
+            </div>
+            <button id="voice-send" class="icon-button send" type="button" aria-label="Envoyer le vocal"></button>
+          </div>
+        </form>
+        <button id="model" type="button" class="model-button" aria-label="Changer le modèle" disabled>Modèle</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

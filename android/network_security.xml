@@ -1,0 +1,14 @@
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="false">PC_ADDRESS</domain>
+        <trust-anchors>
+            <certificates src="@raw/pc_ca" />
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
